@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>Numeri Casuali</title>
+
+
+
+<style>
+
+
+
+body{
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color:#88A7F2;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+
+
+.container{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:8px;
+
+}
+
+
+
+.button{
+
+    background-color:#04AA6D;
+
+    border:none;
+
+    color:white;
+
+    padding:15px 32px;
+
+    font-size:16px;
+
+    margin:6px;
+
+    cursor:pointer;
+
+    transition-duration:0.4s;
+
+}
+
+
+
+.button:hover{
+
+    box-shadow:0 8px 16px rgba(0,0,0,0.6);
+
+}
+
+
+
+.risultato{
+
+    margin-top:20px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+
+
+</style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+<h1>Numeri casuali</h1>
+
+
+
+<div class="container">
+
+
+
+<button class="button" onclick="generaNumero()">
+
+Genera numero casuale
+
+</button>
+
+
+
+<button class="button" onclick="arrotondaNumero()">
+
+Numero casuale
+
+</button>
+
+
+
+<button class="button" onclick="numero90()">
+
+Numero tra 1 e 90
+
+</button>
+
+
+
+<div class="risultato" id="output">
+
+
+
+Premi un bottone
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+
+let numeroCasuale = 0;
+
+
+
+
+
+// 1) genera numero casuale tra 0 e 1
+
+function generaNumero(){
+
+
+
+    numeroCasuale = Math.random();
+
+
+
+    document.getElementById("output").innerHTML =
+
+    "Numero casuale generato: " + numeroCasuale;
+
+
+
+}
+
+
+
+
+
+// 2) Math.floor del numero casuale
+
+function arrotondaNumero(){
+
+
+
+    let risultato = Math.floor(numeroCasuale);
+
+
+
+    document.getElementById("output").innerHTML =
+
+    "Numero arrotondato: " + risultato;
+
+
+
+}
+
+
+
+
+
+// 3) numero tra 1 e 90
+
+function numero90(){
+
+
+
+    // Math.random genera 0-1 escluso 1
+
+    // *90 -> 0-89.999
+
+    // floor -> 0-89
+
+    // +1 -> 1-90
+
+
+
+    let numero = Math.floor(Math.random() * 90) + 1;
+
+
+
+    document.getElementById("output").innerHTML =
+
+    "Numero casuale tra 1 e 90: " + numero;
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html
